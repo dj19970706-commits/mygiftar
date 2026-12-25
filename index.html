@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyGiftAR</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101322;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #202844;
+}
+h1 { color: #e9c66b; }
+main {
+  max-width: 450px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.panel {
+  background: #202844;
+  padding: 25px;
+  border-radius: 15px;
+}
+input {
+  width: 100%;
+  margin: 12px 0;
+  color: white;
+}
+button {
+  background: #d6ad52;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+img, video {
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>MyGiftAR</h1>
+<p>Bring Your Memories Alive</p>
+</header>
+<main>
+<div class="panel">
+<h2>My AR Studio</h2>
+<p>Upload T-shirt Photo</p>
+<input type="file" id="photo" accept="image/*">
+<p>Upload Your Video</p>
+<input type="file" id="video" accept="video/*">
+<div id="preview"></div>
+<button onclick="previewFiles()">Preview Design</button>
+<p id="status">Your AR Studio is Ready!</p>
+</div>
+</main>
+<script>
+function previewFiles() {
+  const photo = document.getElementById('photo').files[0];
+  const video = document.getElementById('video').files[0];
+  const area = document.getElementById('preview');
+  area.innerHTML = '';
+
+  if (!photo || !video) {
+    document.getElementById('status').textContent =
+      'Please select both photo and video.';
+    return;
+  }
+
+  const img = document.createElement('img');
+  img.src = URL.createObjectURL(photo);
+  area.appendChild(img);
+
+  const player = document.createElement('video');
+  player.src = URL.createObjectURL(video);
+  player.controls = true;
+  player.playsInline = true;
+  area.appendChild(player);
+
+  document.getElementById('status').textContent =
+    'Preview Ready!';
+}
+</script>
+</body>
+</html>
