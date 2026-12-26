@@ -157,6 +157,7 @@ async function startAR(){
  target.setAttribute("mindar-image-target","targetIndex: 0");
  const plane=document.createElement("a-video");
  plane.setAttribute("src","#ar-video");
+ plane.setAttribute("material","shader: flat; src: #ar-video; side: double");
  plane.setAttribute("width","1");plane.setAttribute("height","0.5625");
  plane.setAttribute("position","0 0 0");
  target.appendChild(plane);
